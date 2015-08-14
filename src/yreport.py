@@ -52,9 +52,18 @@ def fetch_issues():
             d = extract_row_data(row)
             results.append(d)
 
-    return results
+    return YReport(results)
+
+
+class YReport:
+
+    def __init__(self, rows):
+        self.rows = rows
+        self.types = set()
+        for row in rows:
+            self.types.add(row['element'])
 
 
 if __name__ == '__main__':
-    print len(fetch_issues())
+    print len(fetch_issues().rows)
 
