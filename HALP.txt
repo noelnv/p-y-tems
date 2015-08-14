@@ -1,0 +1,17 @@
+OK how do you use this thing?
+
+1. You need normal python tools: virtualenv, pip etc.
+
+2. source env/bin/activate to get into the virtual env.
+
+3. install the requirements pip install -r requirements.txt
+
+4. This project uses pyxb to generate a binding to the items xml schema.  This project should already have a binding
+but if you need to regenerate it:
+cd src
+pyxbgen -u <path to items.xsd> -m yitems
+
+e.g.
+pyxbgen -u /Users/nnoel/tpc/ecommerce-hybris-stable/bin/custom/tpc/tpccore/resources/items.xsd -m yitems
+
+
