@@ -17,25 +17,33 @@ class YGraph:
         self.graph = nx.DiGraph()
         item_types = y_items.itemtypes
 
-        for type_group in item_types.typegroup:
-            for item_type in type_group.itemtype:
+        if item_types.itemtype:
+            for item_type in item_types.itemtype:
                 code = item_type.code
                 passed = code not in y_report.types
                 self.graph.add_node(item_type.code, passed=passed)
 
-        for relation in y_items.relations.relation:
-                st = relation.sourceElement.type
-                tt = relation.targetElement.type
-                el = relation.code
+        if item_types.typegroup:
+            for type_group in item_types.typegroup:
+                for item_type in type_group.itemtype:
+                    code = item_type.code
+                    passed = code not in y_report.types
+                    self.graph.add_node(item_type.code, passed=passed)
 
-                passed = st not in y_report.types
-                self.graph.add_node(st, passed=passed)
+        if y_items.relations and y_items.relations.relation:
+            for relation in y_items.relations.relation:
+                    st = relation.sourceElement.type
+                    tt = relation.targetElement.type
+                    el = relation.code
 
-                passed = tt not in y_report.types
-                self.graph.add_node(tt, passed=passed)
+                    passed = st not in y_report.types
+                    self.graph.add_node(st, passed=passed)
 
-                passed = el not in y_report.types
-                self.graph.add_edge(st, tt, label=el, passed=passed)
+                    passed = tt not in y_report.types
+                    self.graph.add_node(tt, passed=passed)
+
+                    passed = el not in y_report.types
+                    self.graph.add_edge(st, tt, label=el, passed=passed)
 
     def draw(self, filename):
         """

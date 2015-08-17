@@ -10,21 +10,21 @@ COL_STATE = (4, 'state')
 COL_ELEMENT = (5, 'element')
 COL_DESC = (6, 'description')
 
-xls_filter = {
-    COL_FILENAME[0]: ['tpccore-items.xml'],
-    COL_PRIORITY[0]: ['H'],
-    COL_STATE[0]: ['FAIL']
-}
-
 
 class YReport:
-    def __init__(self, filename):
-        wb = load_workbook(filename)
+    def __init__(self, report_filename, target_filename):
+        self.xls_filter = {
+            COL_FILENAME[0]: [target_filename],
+            COL_PRIORITY[0]: ['H'],
+            COL_STATE[0]: ['FAIL']
+        }
+
+        wb = load_workbook(report_filename)
         sheet = wb.worksheets[0]
         results = list()
 
         for row in sheet.rows:
-            if YReport.row_passes_filter(row):
+            if YReport.row_passes_filter(row, self.xls_filter):
                 d = YReport.extract_row_data(row)
                 results.append(d)
 
@@ -34,9 +34,9 @@ class YReport:
             self.types.add(row['element'])
 
     @staticmethod
-    def row_passes_filter(row):
+    def row_passes_filter(row, row_filter):
         passes = True
-        for k, v in xls_filter.iteritems():
+        for k, v in row_filter.iteritems():
             passes &= row[k].value in v
             if not passes:
                 return passes
