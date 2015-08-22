@@ -88,10 +88,15 @@ class YGraph:
         nx.draw_networkx_edge_labels(self.graph, pos, edge_labels=edge_labels)
         plt.savefig(filename)
 
-    def report_degree(self, filename):
+    def report(self, filename):
         wb = Workbook()
-        ws = wb.active
-        for node in self.graph.nodes():
-            ws.append([node, self.graph.degree(node)])
-
+        ws_degree = wb.active
+        self.report_degree(ws_degree)
         wb.save(filename)
+
+    def report_degree(self, ws):
+        ws.title = 'Degree'
+        ws.append(['TYPE', 'DEGREE', 'PASS/FAIL'])
+        for node, data in self.graph.nodes(data=True):
+            ws.append([node, self.graph.degree(node), 'PASS' if data['passed'] else 'FAIL'])
+

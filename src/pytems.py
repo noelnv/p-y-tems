@@ -16,6 +16,6 @@ if __name__ == '__main__':
         y_report = YReport(config.HYBRIS_REPORT_XLSX_FILE, file_name)
         y_graph = YGraph(y_items, y_report)
         y_graph.draw('../output/'+file_name+'_graph.png')
-        y_graph.report_degree('../output/'+file_name+'_report.xlsx')
+        y_graph.report('../output/'+file_name+'_report.xlsx')
 
 
