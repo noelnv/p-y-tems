@@ -1,7 +1,7 @@
 __author__ = 'nnoel'
 import networkx as nx
 import matplotlib.pyplot as plt
-
+from openpyxl import Workbook
 
 class YGraph:
     """
@@ -87,3 +87,11 @@ class YGraph:
         nx.draw_networkx_edges(self.graph, pos, edgelist=red_edges, edge_color='r')
         nx.draw_networkx_edge_labels(self.graph, pos, edge_labels=edge_labels)
         plt.savefig(filename)
+
+    def report_degree(self, filename):
+        wb = Workbook()
+        ws = wb.active
+        for node in self.graph.nodes():
+            ws.append([node, self.graph.degree(node)])
+
+        wb.save(filename)
